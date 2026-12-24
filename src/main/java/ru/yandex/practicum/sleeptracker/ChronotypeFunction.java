@@ -6,7 +6,6 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 public class ChronotypeFunction implements Function<SleepingSession[], SleepAnalysisResult<?>> {

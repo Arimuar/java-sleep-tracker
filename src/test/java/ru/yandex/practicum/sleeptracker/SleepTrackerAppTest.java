@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SleepTrackerAppTest {
 
-
     private SleepingSession session(String start, String finish, SleepQuality quality) {
         return new SleepingSession(
                 LocalDateTime.parse(start),
@@ -32,7 +31,6 @@ class SleepTrackerAppTest {
         SleepAnalysisResult<?> result = new SessionCountFunction().apply(new SleepingSession[0]);
         assertEquals(0L, result.getValue());
     }
-
 
     @Test
     void minDuration_returnsSmallestDuration() {
@@ -59,7 +57,6 @@ class SleepTrackerAppTest {
         assertEquals(0L, result.getValue());
     }
 
-
     @Test
     void maxDuration_returnsLargestDuration() {
         SleepingSession[] sessions = {
@@ -85,7 +82,6 @@ class SleepTrackerAppTest {
         assertEquals(0L, result.getValue());
     }
 
-
     @Test
     void averageDuration_calculatesAverage() {
         SleepingSession[] sessions = {
@@ -93,7 +89,7 @@ class SleepTrackerAppTest {
                 session("2025-10-02T14:00", "2025-10-02T15:00", SleepQuality.NORMAL)
         };
         SleepAnalysisResult<?> result = new AverageDurationFunction().apply(sessions);
-        assertEquals(330.0, (double) result.getValue(), 0.01);
+        assertEquals(330.0, (Double) result.getValue(), 0.01);
     }
 
     @Test
@@ -102,15 +98,14 @@ class SleepTrackerAppTest {
                 session("2025-10-01T22:00", "2025-10-02T08:00", SleepQuality.GOOD)
         };
         SleepAnalysisResult<?> result = new AverageDurationFunction().apply(sessions);
-        assertEquals(600.0, (double) result.getValue(), 0.01);
+        assertEquals(600.0, (Double) result.getValue(), 0.01);
     }
 
     @Test
     void averageDuration_emptyArrayReturnsZero() {
         SleepAnalysisResult<?> result = new AverageDurationFunction().apply(new SleepingSession[0]);
-        assertEquals(0.0, (double) result.getValue(), 0.01);
+        assertEquals(0.0, (Double) result.getValue(), 0.01);
     }
-
 
     @Test
     void badQualityCount_countsBadSessions() {

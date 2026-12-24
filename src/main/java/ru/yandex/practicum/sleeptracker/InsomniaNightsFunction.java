@@ -3,7 +3,6 @@ package ru.yandex.practicum.sleeptracker;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.function.Function;
@@ -25,7 +24,9 @@ public class InsomniaNightsFunction implements Function<SleepingSession[], Sleep
 
         LocalDate lastNight = sessions[sessions.length - 1].getFinish().toLocalDate();
 
-        long totalNight = ChronoUnit.DAYS.between(firstNight, lastNight) + 1;
+        if (firstNight.isAfter(lastNight)) {
+            lastNight = firstNight;
+        }
 
         Set<LocalDate> sleptNights = Arrays.stream(sessions)
                 .flatMap(InsomniaNightsFunction::nightsOf)
@@ -46,6 +47,10 @@ public class InsomniaNightsFunction implements Function<SleepingSession[], Sleep
                 ? start.toLocalDate()
                 : start.toLocalDate().plusDays(1);
         LocalDate last = finish.toLocalDate();
+
+        if (first.isAfter(last)) {
+            return Stream.empty();
+        }
 
         return first.datesUntil(last.plusDays(1))
                 .filter(n -> start.isBefore(n.atTime(6, 0))
